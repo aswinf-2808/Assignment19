@@ -1,0 +1,19 @@
+body{
+
+  background: linear-gradient(
+    to right,
+    #eef2f7,
+    #d9e7ff
+  );
+
+  min-height: 100vh;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.container{
+
+  max-width: 1400px;
+
+}

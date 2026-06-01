@@ -1,0 +1,60 @@
+.employee-card{
+
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+  border: none;
+
+}
+
+.employee-card:hover{
+
+  transform: translateY(-4px);
+
+}
+
+.employee-image{
+
+  height: 180px;
+  object-fit: cover;
+
+}
+
+.search-box{
+
+  height: 42px;
+  border-radius: 10px;
+  font-size: 14px;
+
+}
+
+.modal-content{
+
+  border-radius: 15px;
+
+}
+
+.card-body{
+
+  padding: 15px;
+
+}
+
+.card-body p{
+
+  margin-bottom: 6px;
+  font-size: 14px;
+
+}
+
+.card-body h3{
+
+  font-size: 22px;
+
+}
+
+.btn{
+
+  font-size: 13px;
+
+}

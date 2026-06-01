@@ -1,0 +1,147 @@
+<div class="container mt-4">
+
+  <h1 class="text-center text-success fw-bold mb-3">
+    Employee Records
+  </h1>
+
+  <div *ngIf="loading" class="alert alert-info text-center">
+    Loading Employee Records...
+  </div>
+
+  <div class="alert alert-success text-center">
+    Employees Found : {{ employees.length }}
+  </div>
+
+  <input
+    type="text"
+    class="form-control mb-3 search-box"
+    placeholder="Search Employee"
+    [(ngModel)]="searchText">
+
+  <div class="row">
+
+    <div
+      class="col-lg-3 col-md-6 mb-3"
+      *ngFor="let emp of employees">
+
+      <div class="card employee-card shadow-lg" appHighlight>
+
+        <img
+          [src]="emp.profileImage"
+          class="card-img-top employee-image"
+          alt="Employee Image">
+
+        <div class="card-body">
+
+          <h5 class="text-primary fw-bold">
+            {{ emp.employeeName }}
+          </h5>
+
+          <p><b>ID:</b> {{ emp.employeeId }}</p>
+          <p><b>Department:</b> {{ emp.department }}</p>
+          <p><b>Designation:</b> {{ emp.designation }}</p>
+          <p><b>Salary:</b> {{ emp.salary | currency:'INR' }}</p>
+          <p><b>Age:</b> {{ emp.age }}</p>
+          <p><b>Email:</b> {{ emp.email }}</p>
+          <p><b>Phone:</b> {{ emp.phone }}</p>
+
+          <div class="d-flex gap-1">
+
+            <button
+              class="btn btn-info w-100"
+              (click)="viewEmployee(emp)">
+              View
+            </button>
+
+            <button
+              class="btn btn-warning w-100"
+              (click)="editEmployee(emp)">
+              Edit
+            </button>
+
+            <button
+              class="btn btn-danger w-100"
+              (click)="deleteEmployee(emp.id)">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div
+    class="modal fade show d-block"
+    *ngIf="selectedEmployee">
+
+    <div class="modal-dialog modal-sm">
+
+      <div class="modal-content p-3">
+
+        <h4 class="text-center mb-3">
+          {{ editMode ? 'Edit Employee' : 'View Employee' }}
+        </h4>
+
+        <div *ngIf="!editMode">
+
+          <img
+            [src]="selectedEmployee.profileImage"
+            class="img-fluid rounded mb-3">
+
+          <p><b>Name:</b> {{ selectedEmployee.employeeName }}</p>
+          <p><b>Department:</b> {{ selectedEmployee.department }}</p>
+          <p><b>Designation:</b> {{ selectedEmployee.designation }}</p>
+          <p><b>Salary:</b> {{ selectedEmployee.salary }}</p>
+          <p><b>Email:</b> {{ selectedEmployee.email }}</p>
+          <p><b>Phone:</b> {{ selectedEmployee.phone }}</p>
+
+        </div>
+
+        <div *ngIf="editMode">
+
+          <input
+            type="text"
+            class="form-control mb-2"
+            [(ngModel)]="selectedEmployee.employeeName">
+
+          <input
+            type="number"
+            class="form-control mb-2"
+            [(ngModel)]="selectedEmployee.salary">
+
+          <input
+            type="email"
+            class="form-control mb-2"
+            [(ngModel)]="selectedEmployee.email">
+
+          <input
+            type="text"
+            class="form-control mb-2"
+            [(ngModel)]="selectedEmployee.phone">
+
+          <button
+            class="btn btn-success w-100 mt-2"
+            (click)="updateEmployee()">
+            Update
+          </button>
+
+        </div>
+
+        <button
+          class="btn btn-secondary mt-2"
+          (click)="selectedEmployee = null">
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
